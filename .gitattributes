@@ -1,0 +1,8 @@
+# Keep LF line endings on every machine: stylua.toml requires them, and Blink output must not churn.
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.rbxm binary
+*.rbxl binary

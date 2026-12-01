@@ -1,0 +1,9 @@
+# Linter config for selene (https://kampfkarren.github.io/selene/). Run: selene src
+std = "roblox"
+
+# Generated or third-party code
+exclude = ["src/server/Net.luau", "src/client/Net.luau", "src/client/Modules/VFX/*"]
+
+[lints]
+# Luau type annotations and generics confuse this lint; luau-lsp covers it
+shadowing = "allow"

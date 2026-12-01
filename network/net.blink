@@ -1,0 +1,38 @@
+-- Every remote event in the game is declared here.
+-- After editing this file, regenerate the network code from the project root:
+--     blink network/net          (or ~/.rokit/bin/blink.exe network/net if blink isn't on PATH)
+-- The generated files (src/server/Net.luau, src/client/Net.luau) must never be edited by hand.
+
+option ClientOutput = "../src/client/Net.luau"
+option ServerOutput = "../src/server/Net.luau"
+option Casing = Pascal
+
+-- Charm Sync: the client asks to start syncing, the server sends state patches.
+
+event SyncReady {
+    From: Client,
+    Type: Reliable,
+    Call: SingleAsync
+}
+
+event SyncPatch {
+    From: Server,
+    Type: Reliable,
+    Call: SingleAsync,
+    Data: unknown
+}
+
+-- Player settings: the client sends its full settings, the server validates and saves them.
+
+struct Settings {
+    MusicVolume: f32(0..1),
+    SfxVolume: f32(0..1),
+    LowGraphics: boolean
+}
+
+event UpdateSettings {
+    From: Client,
+    Type: Reliable,
+    Call: SingleAsync,
+    Data: Settings
+}
